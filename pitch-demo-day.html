@@ -500,7 +500,7 @@ button.causa.on { border-color: var(--bordo); background: #F3EADB; }
       <div class="g4" style="position:relative; gap:60px">
         <div class="card r" style="--i:1; height:420px"><p class="eb">1 · Interfaz</p><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="4" width="112" height="82" fill="#FFFDF8" stroke="#6B1B2A" stroke-width="3"/><rect x="4" y="4" width="112" height="18" fill="#6B1B2A"/><rect x="16" y="34" width="40" height="40" fill="#EDE3D3"/><rect x="64" y="34" width="40" height="40" fill="#EDE3D3"/></svg><h3 style="font-size:40px">C++ con Qt Widgets</h3><p class="chico">Ventanas de alumno, caja, administración y desarrollo.</p></div>
         <div class="card r" style="--i:2; height:420px"><p class="eb">2 · Conexión</p><p style="font-family:Consolas, 'Courier New', monospace; font-size:22px; color:var(--bordo); line-height:1.5">mysql_query()<br>mysql_store_result()<br>mysql_fetch_row()</p><h3 style="font-size:40px">API de C de MySQL</h3><p class="chico">basedatos.cpp: una función por consulta.</p></div>
-        <div class="card r" style="--i:3; height:420px"><p class="eb">3 · Lógica</p><p class="num" style="font-size:100px">27</p><h3 style="font-size:40px">stored procedures</h3><p class="chico">Con EXIT HANDLER y sin IF/THEN.</p></div>
+        <div class="card r" style="--i:3; height:420px"><p class="eb">3 · Lógica</p><p class="num" style="font-size:100px">27</p><h3 style="font-size:40px">stored procedures</h3></div>
         <div class="card bordo r" style="--i:4; height:420px"><p class="eb">4 · Datos</p><svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="20" rx="40" ry="12" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M10 20 V80 C10 96 90 96 90 80 V20 M10 50 C10 66 90 66 90 50" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg><h3 style="font-size:40px">MySQL 8.0</h3><p style="font-size:24px; color:#F3EADB">3 schemas y 27 tablas en tercera forma normal.</p></div>
       </div>
     </div>
@@ -510,96 +510,7 @@ button.causa.on { border-color: var(--bordo); background: #F3EADB; }
     </div>
   </div>
   <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>Proyecto 4° Año · Grupo Noguera - San Martín</span><span class="pag"></span></footer>
-  <aside class="nota">SAN MARTÍN, 50 s. Cuatro capas. 1: la interfaz en C++ con Qt Widgets. 2: basedatos.cpp habla con MySQL con la API de C, con una función por consulta. 3: la lógica vive en 27 stored procedures, con manejo de errores en cada uno, y sin IF/THEN: la condición va en el WHERE del INSERT o UPDATE y se mide con ROW_COUNT(). 4: MySQL 8.0 con tres schemas. Todos los datos (productos, usuarios, pedidos y menú) salen de MySQL: si el servidor no responde, la app avisa y se cierra. Corre en Ubuntu, en las computadoras del colegio. Es el código que explicamos en la próxima.</aside>
-</section>
-
-<!-- 11b · CÓDIGO (versión solo BDD) -->
-<section class="slide" data-titulo="Código">
-  <header class="hdr"><div class="marca"><div class="logo">A</div><div><b>El Buffet de Alejandro</b><small>Cómo está hecho</small></div></div><span class="etiqueta">Código</span></header>
-  <div class="cuerpo">
-    <div class="tit r" style="--i:0"><p class="eb">Qt 6 en Ubuntu · Todo sale de MySQL</p><h2>Cómo está organizado el código</h2></div>
-    <div class="g3">
-      <div class="card r" style="--i:1; height:440px"><p class="eb">1 · C++ Estructurado</p><p style="font-family:Consolas, 'Courier New', monospace; font-size:18px; color:var(--bordo); line-height:1.45; white-space:pre; margin:6px 0 10px">QStringList productos_nombres;
-QList&lt;double&gt; productos_precios;
-QList&lt;int&gt; productos_stock;
-
-// Sin clases propias (datos.h)
-// Listas paralelas</p><h3 style="font-size:34px">Listas paralelas</h3><p class="chico">El ProductoID indexa las listas. Código estructurado y directo.</p></div>
-      <div class="card r" style="--i:2; height:440px"><p class="eb">2 · Capa C de MySQL</p><p style="font-family:Consolas, 'Courier New', monospace; font-size:18px; color:var(--bordo); line-height:1.45; white-space:pre; margin:6px 0 10px">mysql_init()
-mysql_real_connect()
-mysql_query("CALL sp_...");
-mysql_store_result()
-mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chico">Una función por SP, sin QSqlQuery.</p></div>
-      <div class="card bordo r" style="--i:3; height:440px"><p class="eb">3 · Sin conexión</p><p style="font-family:Consolas, 'Courier New', monospace; font-size:20px; color:var(--bordo); line-height:1.45; white-space:pre; margin:6px 0 10px; color:#F3EADB">if (conexion == NULL) {
-    QMessageBox::critical(...);
-    return 1;
-}</p><h3 style="font-size:34px">Todo sale de MySQL</h3><p style="font-size:23px; color:#F3EADB">Doble clave (Ubuntu 12341234 y Windows). Sin servidor se cierra.</p></div>
-    </div>
-    <div class="g2">
-      <div class="card beige r" style="--i:4; padding:24px 32px"><h4 style="font-size:26px">La foto se llama igual que el producto: QPixmap(":/imagenes/imagenes/" + nombre + ".jpg"), con KeepAspectRatio.</h4></div>
-      <div class="card beige r" style="--i:5; padding:24px 32px"><h4 style="font-size:26px">if / else y un comentario en cada bloque. Pocos punteros: ui, ventanas y MySQL.</h4></div>
-    </div>
-  </div>
-  <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>Qt 6 en Ubuntu · MySQL con la API de C</span><span class="pag"></span></footer>
-  <aside class="nota">SAN MARTÍN, 45 s. Esta es la versión estructurada final. 1: no usamos clases propias: en datos.h los datos se guardan en variables globales con listas paralelas (productos_nombres, productos_precios, productos_stock), donde cada posición es el ProductoID. 2: basedatos.cpp usa la API de C de MySQL (mysql_init, mysql_real_connect, mysql_query, mysql_store_result y mysql_fetch_row): una función por cada stored procedure. 3: pantallas.h declara una función abrir_xxx() por pantalla, que carga su archivo .ui de Qt Designer. Si MySQL no está corriendo, la aplicación avisa y se cierra.</aside>
-</section>
-
-<!-- =========================================== 12 · BASE DE DATOS -->
-<section class="slide" data-titulo="Base de datos">
-  <header class="hdr"><div class="marca"><div class="logo">A</div><div><b>El Buffet de Alejandro</b><small>Cómo está hecho</small></div></div><span class="etiqueta">Base de datos</span></header>
-  <div class="cuerpo">
-    <div class="tit r" style="--i:0"><p class="eb">MySQL 8.0 · tercera forma normal</p><h2>Una base de datos de <span class="num" style="font-size:80px" data-contar="27">27</span> tablas</h2></div>
-    <div class="g3">
-      <div class="card r" style="--i:1"><div style="display:flex; align-items:baseline; gap:16px"><span class="num" style="font-size:96px">10</span><h4>schema_comercial</h4></div><p class="chico">Producto · Categoria · Menu_Del_Dia · Detalle_Menu_Dia · Carrito · Venta · Retiro · Metodo_Pago · Estado_Retiro · Franja_Retiro</p></div>
-      <div class="card r" style="--i:2"><div style="display:flex; align-items:baseline; gap:16px"><span class="num" style="font-size:96px">11</span><h4>schema_usuarios</h4></div><p class="chico">Estudiante · Profesor · Curso · Usuario · Rol · Empleado · Puesto · Email · Telefono · Tipo_Evento · Log_Auditoria</p></div>
-      <div class="card r" style="--i:3"><div style="display:flex; align-items:baseline; gap:16px"><span class="num" style="font-size:96px">6</span><h4>schema_geografia</h4></div><p class="chico">Pais · Provincia · Ciudad · Region · Distrito_Escolar · Colegio</p></div>
-    </div>
-    <svg viewBox="0 0 1680 150" width="1680" height="150" role="img" aria-label="Relaciones principales: Venta 1 a 1 Retiro, Menú N a M Producto, Usuario 1 a 1 Estudiante o Profesor">
-      <g font-size="26" fill="#2B1A1A" text-anchor="middle">
-        <g class="aparece" style="--d:.7s"><rect x="0" y="40" width="220" height="70" fill="#FFFDF8" stroke="#D9CBB5" stroke-width="2"/><text x="110" y="84">Venta</text><rect x="330" y="40" width="220" height="70" fill="#FFFDF8" stroke="#D9CBB5" stroke-width="2"/><text x="440" y="84">Retiro</text></g>
-        <path class="trazo" pathLength="1" d="M220 75 H330" stroke="#6B1B2A" stroke-width="4" style="--d:.9s"/><text class="aparece" style="--d:1.1s" x="275" y="30" font-weight="700" fill="#6B1B2A">1 : 1</text>
-        <g class="aparece" style="--d:1s"><rect x="590" y="40" width="220" height="70" fill="#FFFDF8" stroke="#D9CBB5" stroke-width="2"/><text x="700" y="84">Menú</text><rect x="920" y="40" width="220" height="70" fill="#FFFDF8" stroke="#D9CBB5" stroke-width="2"/><text x="1030" y="84">Producto</text></g>
-        <path class="trazo" pathLength="1" d="M810 75 H920" stroke="#6B1B2A" stroke-width="4" style="--d:1.2s"/><text class="aparece" style="--d:1.4s" x="865" y="30" font-weight="700" fill="#6B1B2A">N : M</text>
-        <text class="aparece" style="--d:1.4s" x="865" y="145" font-size="20" fill="#7A6A60">vía Detalle_Menu_Dia</text>
-        <g class="aparece" style="--d:1.3s"><rect x="1180" y="40" width="200" height="70" fill="#FFFDF8" stroke="#D9CBB5" stroke-width="2"/><text x="1280" y="84">Usuario</text><rect x="1460" y="40" width="220" height="70" fill="#FFFDF8" stroke="#D9CBB5" stroke-width="2"/><text x="1570" y="72" font-size="22">Estudiante</text><text x="1570" y="100" font-size="22">o Profesor</text></g>
-        <path class="trazo" pathLength="1" d="M1380 75 H1460" stroke="#6B1B2A" stroke-width="4" style="--d:1.5s"/><text class="aparece" style="--d:1.7s" x="1420" y="30" font-weight="700" fill="#6B1B2A">1 : 1</text>
-      </g>
-    </svg>
-  </div>
-  <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>Scripts 03 a 06 en database/</span><span class="pag"></span></footer>
-  <aside class="nota">NOGUERA, 50 s. Tres schemas separados por responsabilidad. Comercial: lo que se vende y cómo se retira. Usuarios: quién compra, quién trabaja y la auditoría. Geografía: dónde está cada colegio. Relaciones para nombrar: Venta 1 a 1 con Retiro, que guarda el código único; Menú N a M con Producto a través de Detalle_Menu_Dia; Usuario 1 a 1 con Estudiante o Profesor. Las claves foráneas tienen ON DELETE RESTRICT o CASCADE según el caso.</aside>
-</section>
-
-<!-- =========================================== 13 · STORED PROCEDURES Y AUDITORÍA -->
-<section class="slide" data-titulo="Procedimientos">
-  <header class="hdr"><div class="marca"><div class="logo">A</div><div><b>El Buffet de Alejandro</b><small>Cómo está hecho</small></div></div><span class="etiqueta">Procedimientos</span></header>
-  <div class="cuerpo">
-    <div class="tit r" style="--i:0"><p class="eb">Script 05_Backend</p><h2>27 procedimientos y auditoría automática</h2></div>
-    <div class="fila" style="gap:44px; align-items:stretch">
-      <div class="g2" style="flex:1; gap:20px">
-        <div class="card r" style="--i:1"><p class="num" style="font-size:80px">5</p><h4>Acceso y usuarios</h4><p class="chico">registrar, iniciar y cerrar sesión, acceso del personal, cargar saldo</p></div>
-        <div class="card r" style="--i:2"><p class="num" style="font-size:80px">5</p><h4>Productos y menú</h4><p class="chico">alta, baja, stock, precio y modificar el menú fijo</p></div>
-        <div class="card r" style="--i:3"><p class="num" style="font-size:80px">6</p><h4>Venta y retiro</h4><p class="chico">venta, carrito, menú del día, código y estado del retiro</p></div>
-        <div class="card r" style="--i:4"><p class="num" style="font-size:80px">11</p><h4>Reportes</h4><p class="chico">ventas, top productos y estudiantes, pagos, franjas, auditoría y 2 tuneados</p></div>
-      </div>
-      <div style="flex:1; display:flex; flex-direction:column; gap:18px">
-        <p class="eb r" style="--i:5">Qué escribe cada llamada en Log_Auditoria</p>
-        <div class="log r" style="--i:5; flex:1">
-          <span class="l" style="--i:0">CALL sp_iniciar_sesion(…)</span>
-          <span class="l ok" style="--i:1">  → Inicio de Sesión Exitoso</span>
-          <span class="l" style="--i:2">CALL sp_registrar_venta(…)</span>
-          <span class="l ok" style="--i:3">  → Registro de Venta</span>
-          <span class="l" style="--i:4">CALL sp_generar_retiro(…)</span>
-          <span class="l ok" style="--i:5">  → Generación de Código de Retiro</span>
-          <span class="l" style="--i:6">CALL sp_actualizar_estado_retiro(…)</span>
-          <span class="l ok" style="--i:7">  → Entrega de Pedido</span>
-        </div>
-        <p class="chico r" style="--i:6">Ningún registro de auditoría se carga a mano: los escriben los procedimientos.</p>
-      </div>
-    </div>
-  </div>
-  <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>EXIT HANDLER en los 27 · sin IF/THEN: la condición va en el WHERE con ROW_COUNT()</span><span class="pag"></span></footer>
-  <aside class="nota">NOGUERA, 50 s. Log_Auditoria no se llena a mano: en el script 04 no hay ningún INSERT en Log_Auditoria; los registros los escriben los procedimientos, que tienen 18 INSERT en Log_Auditoria en el 05. A la derecha, qué tipo de evento queda registrado con cada llamada (nombres reales de la tabla Tipo_Evento). Los dos "tuneados" son versiones optimizadas de reportes, para comparar el plan de ejecución.</aside>
+  <aside class="nota">SAN MARTÍN, 50 s. Cuatro capas. 1: la interfaz en C++ con Qt Widgets. 2: basedatos.cpp habla con MySQL con la API de C, con una función por consulta. 3: la lógica vive en 27 stored procedures, con manejo de errores en cada uno, y sin IF/THEN: la condición va en el WHERE del INSERT o UPDATE y se mide con ROW_COUNT(). 4: MySQL 8.0 con tres schemas. Todos los datos (productos, usuarios, pedidos y menú) salen de MySQL: si el servidor no responde, la app avisa y se cierra. Corre en Ubuntu, en las computadoras del colegio.</aside>
 </section>
 
 <!-- =========================================== 14 · MENÚ SEMANAL Y FRANJAS -->
@@ -666,7 +577,7 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
   <div class="cuerpo">
     <div class="tit r" style="--i:0"><p class="eb">Base de datos y aplicación</p><h2>Cómo lo probamos</h2></div>
     <div class="fila" style="gap:32px; align-items:stretch">
-      <div class="card bordo r" style="--i:1; flex:0.9"><p class="num" style="font-size:140px" data-contar="28">28</p><p style="font-size:30px">pruebas SQL en el script 06, con resultado esperado y real en la planilla 06_PruebasSQL.</p><p style="font-size:24px; color:#F3EADB">Incluyen errores provocados a propósito para comprobar las restricciones.</p></div>
+      <div class="card bordo r" style="--i:1; flex:0.9"><p class="num" style="font-size:140px" data-contar="28">28</p><p style="font-size:30px">pruebas SQL sobre los stored procedures, con resultado esperado y real.</p><p style="font-size:24px; color:#F3EADB">Incluyen errores provocados a propósito para comprobar las restricciones.</p></div>
       <div class="card r" style="--i:2; flex:1"><h4>52 casos de prueba funcional</h4><ul style="padding-left:30px; display:flex; flex-direction:column; gap:6px"><li>Acceso y registro</li><li>Catálogo y carrito</li><li>Pago y comprobante</li><li>Caja y administración</li></ul><p class="chico">Formato de la semana 3: precondiciones, pasos, resultado esperado y criterio de aprobación.</p></div>
       <div style="flex:1.1; display:flex; flex-direction:column; gap:16px">
         <div class="card r" style="--i:3; padding:20px 28px; gap:4px"><p class="eb">NEG-02</p><p style="font-size:26px">Máximo 10 unidades por producto</p></div>
@@ -676,8 +587,8 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
       </div>
     </div>
   </div>
-  <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>06_PruebasSQL.sql · 06_PruebasSQL.xlsx · docs/validaciones_sistema.md</span><span class="pag"></span></footer>
-  <aside class="nota">NOGUERA, 40 s. En la base: el script 06 corre 28 pruebas, incluyendo casos que tienen que fallar a propósito (un DNI que no es de la escuela o una cantidad 0), y la planilla compara lo esperado con lo real. En la app: 52 casos de prueba funcional con el formato de la semana 3. Contar dos reglas que se ven en la demo: el tope de 10 unidades y que cancelar un pedido devuelve el stock y el saldo.</aside>
+  <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>Proyecto 4° Año · Grupo Noguera - San Martín</span><span class="pag"></span></footer>
+  <aside class="nota">NOGUERA, 40 s. En la base: corrimos 28 pruebas sobre los stored procedures, incluyendo casos que tienen que fallar a propósito (un DNI que no es de la escuela o una cantidad 0), y la planilla compara lo esperado con lo real. En la app: 52 casos de prueba funcional con el formato de la semana 3. Contar dos reglas que se ven en la demo: el tope de 10 unidades y que cancelar un pedido devuelve el stock y el saldo.</aside>
 </section>
 
 <!-- =========================================== 17 · COMPETENCIA -->
@@ -691,7 +602,7 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
       <tr><td class="k">Validación</td><td style="background:#F3EADB">Meta: menos de 5 s</td><td>Según la red</td><td>15 a 30 s</td><td>30 a 60 s</td></tr>
       <tr><td class="k">Stock</td><td style="background:#F3EADB">Descuento automático</td><td>Depende de la nube</td><td>Inventario general</td><td>A ojo</td></tr>
       <tr><td class="k">Auditoría</td><td style="background:#F3EADB">Log_Auditoria propio</td><td>En servidores ajenos</td><td>Cierre de caja</td><td>Ninguna</td></tr>
-      <tr><td class="k">Costo</td><td style="background:#F3EADB">$0 en licencias, sin comisión</td><td>Comisión y abono</td><td>Licencia y hardware</td><td>Ventas perdidas por abandono</td></tr>
+      <tr><td class="k">Costo</td><td style="background:#F3EADB">Sin comisión por venta</td><td>Comisión y abono</td><td>Licencia y hardware</td><td>Ventas perdidas por abandono</td></tr>
     </table>
     <p class="fuente r" style="--i:2">Fuentes: Informe Analítico de Mercado del proyecto · Forbes Argentina (OrderEAT). Los tiempos de nuestra columna son metas.</p>
   </div>
@@ -703,10 +614,10 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
 <section class="slide" data-titulo="Propuesta de valor" style="background:var(--bordo)">
   <div class="cuerpo" style="top:120px; justify-content:center; gap:70px">
     <p class="eb r" style="--i:0; color:#E3C9A0">Propuesta de valor</p>
-    <p class="r" style="--i:1; font-family:var(--serif); font-size:76px; line-height:1.12; color:#fff; max-width:1500px; text-wrap:balance">Un sistema propio que saca la fila del recreo: sin licencias ni comisiones, y con cada operación registrada.</p>
+    <p class="r" style="--i:1; font-family:var(--serif); font-size:76px; line-height:1.12; color:#fff; max-width:1500px; text-wrap:balance">Un sistema propio que saca la fila del recreo: sin comisiones por venta y con cada operación registrada.</p>
     <div class="g4">
       <div class="r" style="--i:2; border-top:1px solid rgba(255,255,255,.35); padding-top:24px"><h4 style="font-size:30px; color:#fff">Despacho por código</h4><p style="font-size:24px; color:#F3EADB">Un código único de 5 caracteres por pedido.</p></div>
-      <div class="r" style="--i:3; border-top:1px solid rgba(255,255,255,.35); padding-top:24px"><h4 style="font-size:30px; color:#fff">$0 en licencias</h4><p style="font-size:24px; color:#F3EADB">Qt y MySQL Community, sin abono ni comisión.</p></div>
+      <div class="r" style="--i:3; border-top:1px solid rgba(255,255,255,.35); padding-top:24px"><h4 style="font-size:30px; color:#fff">Software libre</h4><p style="font-size:24px; color:#F3EADB">Qt y MySQL Community: la escuela no paga licencias de terceros.</p></div>
       <div class="r" style="--i:4; border-top:1px solid rgba(255,255,255,.35); padding-top:24px"><h4 style="font-size:30px; color:#fff">Todo registrado</h4><p style="font-size:24px; color:#F3EADB">Ingresos, ventas, cambios y anulaciones.</p></div>
       <div class="r" style="--i:5; border-top:1px solid rgba(255,255,255,.35); padding-top:24px"><h4 style="font-size:30px; color:#fff">Stock al día</h4><p style="font-size:24px; color:#F3EADB">Cada venta descuenta el stock en la base.</p></div>
     </div>
@@ -739,13 +650,13 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
           <text x="170" y="250" fill="#7A6A60" font-size="22">60 horas cátedra de 45 min = 45 h · 20 h fuera de la escuela (en oro)</text>
           <line x1="170" y1="290" x2="878" y2="290" stroke="#D9CBB5" stroke-width="2"/>
           <text x="170" y="340" font-size="30" class="svg-serif">65 h × 2 = 130 h</text>
-          <text x="878" y="340" font-size="30" text-anchor="end" class="svg-serif" fill="#6B1B2A">Licencias y equipo: $0</text>
+          <text x="878" y="340" font-size="30" text-anchor="end" class="svg-serif" fill="#6B1B2A">Software y equipo: $0</text>
         </g>
       </svg>
     </div>
   </div>
   <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>Cálculo completo en el documento de presupuesto (semana 5)</span><span class="pag"></span></footer>
-  <aside class="nota">SAN MARTÍN, 45 s. Aclarar primero que es un valor estimado: no gastamos esa plata, es lo que costaría pagar estas horas, y la cuenta está en el documento de presupuesto. Cada uno trabajó 60 horas cátedra de 45 minutos (45 horas reloj) más 20 horas fuera de la escuela: 65 por integrante, 130 en total. Las valorizamos a $10.150 la hora, el punto medio del rango de un programador junior según Teclab y la Encuesta de Salarios IT de Salancy. Las licencias cuestan $0 y el sistema corre en la PC que el colegio ya tiene. A tarifa freelance junior (USD 20 a 35) serían USD 2.600 a 4.550.</aside>
+  <aside class="nota">SAN MARTÍN, 45 s. Aclarar primero que es un valor estimado: no gastamos esa plata, es lo que costaría pagar estas horas, y la cuenta está en el documento de presupuesto. Cada uno trabajó 60 horas cátedra de 45 minutos (45 horas reloj) más 20 horas fuera de la escuela: 65 por integrante, 130 en total. Las valorizamos a $10.150 la hora, el punto medio del rango de un programador junior según Teclab y la Encuesta de Salarios IT de Salancy. Qt y MySQL Community son gratis y el sistema corre en la PC que el colegio ya tiene. A tarifa freelance junior (USD 20 a 35) serían USD 2.600 a 4.550.</aside>
 </section>
 
 <!-- =========================================== 20 · PRECIO -->
@@ -754,14 +665,14 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
   <div class="cuerpo">
     <div class="tit r" style="--i:0"><p class="eb">Llave en mano más abono</p><h2>Precio de venta y modelo de cobro</h2></div>
     <div class="g3">
-      <div class="card bordo r" style="--i:1"><p class="eb">Licencia por escuela</p><p class="num" style="font-size:96px">$500.000</p><p style="font-size:26px">Pago único. Instalación, carga de la base de datos y capacitación del personal del buffet.</p></div>
+      <div class="card bordo r" style="--i:1"><p class="eb">Instalación por escuela</p><p class="num" style="font-size:96px">$500.000</p><p style="font-size:26px">Pago único. Instalación, carga de la base de datos y capacitación del personal del buffet.</p></div>
       <div class="card r" style="--i:2"><p class="eb">Abono mensual</p><p class="num" style="font-size:96px">$60.000</p><p class="chico" style="font-size:26px">Soporte de 4 horas por mes y actualizaciones. Ese soporte nos cuesta $40.600.</p></div>
       <div class="card beige r" style="--i:3"><p class="eb">Sin comisión por venta</p><p class="num" style="font-size:96px">$19.400</p><p class="chico" style="font-size:26px">de margen por escuela y por mes ($60.000 − $40.600).</p></div>
     </div>
     <p class="fuente r" style="--i:4">Precio, abono y horas de soporte son estimaciones del grupo: todavía no hay ventas.</p>
   </div>
   <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>Proyecto 4° Año · Grupo Noguera - San Martín</span><span class="pag"></span></footer>
-  <aside class="nota">SAN MARTÍN, 40 s. La licencia de $500.000 por escuela incluye la instalación, la carga de la base y la capacitación del personal. El abono de $60.000 por mes cubre 4 horas de soporte; ese soporte nos cuesta $40.600, así que deja $19.400 de margen. Diferencia con OrderEAT: no cobramos comisión por cada venta. Son estimaciones del grupo.</aside>
+  <aside class="nota">SAN MARTÍN, 40 s. El pago único de $500.000 por escuela incluye la instalación, la carga de la base y la capacitación del personal. El abono de $60.000 por mes cubre 4 horas de soporte; ese soporte nos cuesta $40.600, así que deja $19.400 de margen. Diferencia con OrderEAT: no cobramos comisión por cada venta. Son estimaciones del grupo.</aside>
 </section>
 
 <!-- =========================================== 21 · RETORNO DE INVERSIÓN (cascada en SVG, a escala) -->
@@ -770,11 +681,11 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
   <div class="cuerpo" style="flex-direction:row; gap:60px; align-items:stretch">
     <div style="flex:1; display:flex; flex-direction:column; gap:20px; min-width:0">
       <div class="tit r" style="--i:0"><p class="eb">Primer año con 3 escuelas</p><h2>Retorno de inversión</h2></div>
-      <svg viewBox="0 0 1060 640" width="1060" height="640" role="img" aria-label="Cascada del primer año: más 1.500.000 de licencias, más 2.160.000 de abonos, menos 1.461.600 de soporte, menos 1.319.500 de inversión, beneficio neto 878.900">
+      <svg viewBox="0 0 1060 640" width="1060" height="640" role="img" aria-label="Cascada del primer año: más 1.500.000 de instalaciones, más 2.160.000 de abonos, menos 1.461.600 de soporte, menos 1.319.500 de inversión, beneficio neto 878.900">
         <line x1="40" y1="580" x2="1040" y2="580" stroke="#D9CBB5" stroke-width="2"/>
         <g font-size="22" fill="#2B1A1A" text-anchor="middle">
           <rect class="crece" style="--d:.4s" x="70" y="367" width="140" height="213" fill="#6B1B2A"/>
-          <text class="aparece" style="--d:.9s" x="140" y="352" font-weight="700">+$1.500.000</text><text x="140" y="615">Licencias</text>
+          <text class="aparece" style="--d:.9s" x="140" y="352" font-weight="700">+$1.500.000</text><text x="140" y="615">Instalaciones</text>
           <path d="M210 367 H270" stroke="#B5A898" stroke-dasharray="6 6" stroke-width="2"/>
           <rect class="crece" style="--d:.7s" x="270" y="60" width="140" height="307" fill="#6B1B2A"/>
           <text class="aparece" style="--d:1.2s" x="340" y="45" font-weight="700">+$2.160.000</text><text x="340" y="615">Abonos</text>
@@ -792,12 +703,12 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
     </div>
     <div style="width:470px; display:flex; flex-direction:column; gap:28px; justify-content:center">
       <div class="card bordo r" style="--i:2"><p class="eb">ROI del primer año</p><p class="num" style="font-size:120px">66,6 %</p><p style="font-size:24px; color:#F3EADB">$878.900 ÷ $1.319.500</p></div>
-      <div class="card r" style="--i:3"><h4>Se recupera con la 3.ª escuela</h4><p class="chico">3 licencias × $500.000 = $1.500.000, más que la inversión. La cantidad de escuelas es un supuesto del grupo.</p></div>
+      <div class="card r" style="--i:3"><h4>Se recupera con la 3.ª escuela</h4><p class="chico">3 instalaciones × $500.000 = $1.500.000, más que la inversión. La cantidad de escuelas es un supuesto del grupo.</p></div>
       <p class="chico r" style="--i:4">Barras llenas: ingresos y resultado. Barras vacías: egresos. Todo a la misma escala.</p>
     </div>
   </div>
   <footer class="ftr"><div class="marca"><div class="logo">A</div><b>El Buffet de Alejandro</b></div><span>Proyecto 4° Año · Grupo Noguera - San Martín</span><span class="pag"></span></footer>
-  <aside class="nota">SAN MARTÍN, 45 s. Recorrer la cascada de izquierda a derecha: entran $1.500.000 de licencias y $2.160.000 de abonos; salen $1.461.600 de soporte y la inversión de $1.319.500. Queda un beneficio neto de $878.900. ROI = beneficio neto sobre inversión = 66,6 %. La inversión se recupera con la tercera licencia. Repetir que la cantidad de escuelas es un supuesto.</aside>
+  <aside class="nota">SAN MARTÍN, 45 s. Recorrer la cascada de izquierda a derecha: entran $1.500.000 de instalaciones y $2.160.000 de abonos; salen $1.461.600 de soporte y la inversión de $1.319.500. Queda un beneficio neto de $878.900. ROI = beneficio neto sobre inversión = 66,6 %. La inversión se recupera con la tercera instalación. Repetir que la cantidad de escuelas es un supuesto.</aside>
 </section>
 
 <!-- =========================================== 22 · MÉTRICAS Y RIESGOS -->
@@ -879,7 +790,7 @@ mysql_fetch_row()</p><h3 style="font-size:34px">basedatos.cpp</h3><p class="chic
 
 <nav class="deck-controls" aria-label="Controles de la presentación">
   <button id="btnAnt" aria-label="Diapositiva anterior">Anterior</button>
-  <span id="contador">1 / 24</span>
+  <span id="contador">1 / 22</span>
   <button id="btnSig" aria-label="Diapositiva siguiente">Siguiente</button>
   <button id="btnNotas" aria-pressed="false">Notas (N)</button>
   <button id="btnPantalla">Pantalla completa (F)</button>
