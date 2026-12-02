@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario BDD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bordo: #6B1B2A; --bordo-osc: #561421; --crema: #FBF6EC; --papel: #FFFDF8;
+    --tinta: #2B1A1A; --gris: #7A6A60; --linea: #D9CBB5; --oro: #A88A5B;
+    --ok: #2F6B3A; --ok-bg: #E7F1E4; --mal: #8E2230; --mal-bg: #F6E3E3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--crema); color: var(--tinta);
+         font: 17px/1.5 "Source Sans 3", sans-serif; }
+  header { background: var(--bordo); color: var(--crema); padding: 28px 16px 24px; }
+  header .in, main { max-width: 760px; margin: 0 auto; }
+  h1 { font: 600 30px/1.2 Spectral, serif; margin: 0 0 6px; }
+  header p { margin: 0; opacity: .85; }
+  main { padding: 20px 16px 120px; }
+  .q { background: var(--papel); border: 1px solid var(--linea); border-radius: 8px;
+       padding: 18px 18px 14px; margin-bottom: 14px; }
+  .q h2 { font: 600 18px/1.35 "Source Sans 3", sans-serif; margin: 0 0 12px; }
+  .q h2 span { color: var(--oro); margin-right: 6px; }
+  code { font-family: Consolas, monospace; font-size: .92em; background: #F1E8D8; padding: 1px 4px; border-radius: 3px; }
+  label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; margin: 4px 0;
+          border: 1px solid var(--linea); border-radius: 6px; cursor: pointer; }
+  label:hover { border-color: var(--oro); }
+  input { margin-top: 4px; accent-color: var(--bordo); }
+  label.ok { background: var(--ok-bg); border-color: var(--ok); }
+  label.mal { background: var(--mal-bg); border-color: var(--mal); }
+  .q.respondida label { cursor: default; }
+  .exp { display: none; margin: 10px 2px 0; color: var(--gris); font-size: 15px; }
+  .q.respondida .exp { display: block; }
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bordo-osc); color: var(--crema);
+           padding: 12px 16px; }
+  .barra .in { max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  button { font: 600 15px "Source Sans 3", sans-serif; background: var(--crema); color: var(--bordo);
+           border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Cuestionario de base de datos</h1>
+  <p>El Buffet de Alejandro: procedimientos almacenados, errores, ROW_COUNT y tuning.</p>
+</div></header>
+<main id="lista"></main>
+<div class="barra"><div class="in">
+  <strong id="puntaje">0 / 0 respondidas</strong>
+  <button id="reiniciar" type="button">Reiniciar</button>
+</div></div>
+<script>
+// [pregunta, opciones, índice correcto, explicación]
+const P = [
+  ['¿Para qué se pone <code>DROP PROCEDURE IF EXISTS</code> antes de crear un SP?',
+    ['Para borrar los datos de la tabla', 'Para poder correr el script de nuevo sin el error "ya existe"', 'Para que el SP sea más rápido'], 1,
+    'Si el SP ya existe, CREATE PROCEDURE falla. Borrarlo antes deja el script re-ejecutable.'],
+  ['¿Para qué sirve <code>DELIMITER //</code>?',
+    ['Para que los ; de adentro del SP no corten la definición', 'Para comentar el código', 'Para separar parámetros'], 0,
+    'Cambia el fin de sentencia a //, así el cuerpo del SP con sus ; se envía entero. Al final se vuelve a DELIMITER ;'],
+  ['¿Qué hace <code>DECLARE EXIT HANDLER FOR SQLEXCEPTION</code>?',
+    ['Ignora el error y sigue', 'Si hay un error SQL, corta el SP y ejecuta el bloque del handler', 'Reintenta la sentencia'], 1,
+    'EXIT: ante cualquier error sale del SP después de correr el bloque, que es donde mostramos el error.'],
+  ['¿Qué datos toma <code>GET DIAGNOSTICS CONDITION 1</code> en nuestros SP?',
+    ['El código (MYSQL_ERRNO) y el mensaje (MESSAGE_TEXT) del error', 'La cantidad de filas de la tabla', 'El usuario conectado'], 0,
+    'Los guarda en codigo_error y mensaje_error para devolverlos en el SELECT de error.'],
+  ['Cuando hay un error, ¿qué devuelve el SP?',
+    ['Nada', 'Un SELECT con estado = \'ERROR\', el código y la descripción', 'Un número negativo'], 1,
+    'SELECT \'ERROR\' AS estado, codigo_sql, descripcion_error. Así Qt lo puede leer.'],
+  ['¿Qué devuelve <code>ROW_COUNT()</code>?',
+    ['Las filas que tiene la tabla', 'Las filas afectadas por el último INSERT, UPDATE o DELETE', 'El último ID insertado'], 1,
+    'Se guarda en la variable filas justo después de la acción.'],
+  ['Si un UPDATE pone el mismo valor que ya tenía, ¿cuánto da <code>ROW_COUNT()</code>?',
+    ['1', '0', '-1'], 1,
+    'MySQL cuenta filas cambiadas, no encontradas. Sin cambio real da 0.'],
+  ['¿Por qué el insert en auditoría lleva <code>AND filas = 1</code>?',
+    ['Para registrar solo si la acción realmente afectó una fila', 'Para limitar la auditoría a una fila por día', 'Es obligatorio en MySQL'], 0,
+    'Si la acción no tocó nada, el WHERE da falso y no se inserta el registro.'],
+  ['¿Cómo se resuelve una condición sin usar IF en los SP?',
+    ['Con un bucle WHILE', 'Poniendo la condición en el WHERE (por ejemplo INSERT ... SELECT ... WHERE)', 'Con un trigger'], 1,
+    'El INSERT ... SELECT solo inserta si el WHERE se cumple.'],
+  ['Error <code>1452</code>:',
+    ['Clave foránea: se referencia un registro que no existe', 'Valor duplicado', 'Columna nula'], 0,
+    'Por ejemplo, una compra con un ProductoID que no está en Producto.'],
+  ['Error <code>1062</code>:',
+    ['Falla un CHECK', 'Valor duplicado en una clave UNIQUE o PRIMARY', 'Tabla inexistente'], 1,
+    'Por ejemplo, registrar dos veces el mismo usuario.'],
+  ['Error <code>3819</code>:',
+    ['Se violó una restricción CHECK', 'Falta permiso', 'Clave foránea'], 0,
+    'Por ejemplo, un precio o stock negativo.'],
+  ['Error <code>1048</code>:',
+    ['Valor duplicado', 'Se intentó guardar NULL en una columna NOT NULL', 'Error de sintaxis'], 1,
+    'Falta un dato obligatorio.'],
+  ['¿Qué es una tabla temporal?',
+    ['Una tabla que se borra cada noche', 'Una tabla que existe solo en la conexión actual y desaparece al cerrarla', 'Una copia de seguridad'], 1,
+    'Se crea con CREATE TEMPORARY TABLE. Igual la borramos con DROP TEMPORARY TABLE IF EXISTS.'],
+  ['¿Existen las variables tipo tabla en MySQL?',
+    ['Sí, con DECLARE @t TABLE', 'No: son de SQL Server; en MySQL se usa una tabla temporal', 'Sí, con SET'], 1,
+    'La tabla temporal cumple esa función en MySQL.'],
+  ['¿Qué hace distinto el SP tuneado de top productos?',
+    ['Agrupa primero en tablas temporales y después hace el join con menos filas', 'Usa más índices en la tabla Producto', 'No hace ningún join'], 0,
+    'tmp_ventas → tmp_totales → join final con Producto, sobre filas ya resumidas.'],
+  ['¿Cómo se ejecuta un SP?',
+    ['EXEC nombre;', 'CALL nombre(parámetros);', 'RUN nombre();'], 1,
+    'EXEC es de SQL Server. En MySQL es CALL, con los parámetros en orden.'],
+  ['En Qt, ¿cómo se detecta que el SP falló?',
+    ['Si la primera columna del resultado dice ERROR', 'Si la conexión se cierra', 'Si devuelve 0 filas'], 0,
+    'error_del_sp() mira la columna 0 del resultado.']
+];
+
+const lista = document.getElementById('lista');
+const puntaje = document.getElementById('puntaje');
+let bien = 0, hechas = 0;
+
+function dibujar() {
+  bien = 0; hechas = 0; lista.innerHTML = '';
+  P.forEach(([txt, ops, ok, exp], n) => {
+    const q = document.createElement('section');
+    q.className = 'q';
+    q.innerHTML = `<h2><span>${n + 1}.</span>${txt}</h2>` +
+      ops.map((o, i) => `<label><input type="radio" name="p${n}" value="${i}"> <span>${o}</span></label>`).join('') +
+      `<p class="exp">${exp}</p>`;
+    q.addEventListener('change', e => {
+      if (q.classList.contains('respondida')) return;
+      const elegida = +e.target.value;
+      q.classList.add('respondida');
+      q.querySelectorAll('input').forEach(r => r.disabled = true);
+      const labels = q.querySelectorAll('label');
+      labels[ok].classList.add('ok');
+      if (elegida !== ok) labels[elegida].classList.add('mal');
+      hechas++; if (elegida === ok) bien++;
+      actualizar();
+    });
+    lista.appendChild(q);
+  });
+  actualizar();
+}
+function actualizar() {
+  puntaje.textContent = hechas < P.length
+    ? `${bien} bien · ${hechas} / ${P.length} respondidas`
+    : `Resultado: ${bien} / ${P.length}`;
+}
+document.getElementById('reiniciar').onclick = () => { dibujar(); scrollTo(0, 0); };
+dibujar();
+</script>
+</body>
+</html>
