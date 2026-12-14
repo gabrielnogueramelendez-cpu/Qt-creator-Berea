@@ -70,4 +70,16 @@ El resultado es un solo archivo, `presentacion/dist/index.html`, que se abre con
 
 ## Equipo
 
-Noguera y San Martín.
+Proyecto hecho en equipo por Gabriel Noguera y Tomás San Martín.
+
+| Integrante | Tareas |
+|---|---|
+| Gabriel Noguera | Aplicación en Qt y C++, conexión con MySQL, stored procedures, versión para Ubuntu, documentación (manual técnico y de usuario) y guion y presentación del pitch |
+| Tomás San Martín | Colaboró en partes de la base de datos y en los modelos de Chen y Codd |
+
+## Qué aprendimos
+
+- Diseñar y normalizar una base de datos (3FN) a partir de los modelos de Chen y Codd
+- Poner la lógica de negocio en stored procedures, con transacciones y auditoría
+- Conectar C++ con MySQL desde Qt, cuidando la validación de datos y la inyección SQL
+- Probar con casos positivos, negativos y de borde, en la base y en la app
