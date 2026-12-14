@@ -110,7 +110,7 @@ Lista maestra de validaciones de la aplicación Qt. Cada código (por ejemplo `C
 6. ARQUITECTURA DE DATOS PREPARADA PARA MYSQL (MODO DESARROLLADOR)
 --------------------------------------------------------------------------------
 6.1. Compatibilidad Relacional:
-     [BDD-01] Parámetros Oficiales: localhost:3306, Base ElBuffetDeAlejandro, root/12341234.
+     [BDD-01] Parámetros Oficiales: localhost:3306, Base ElBuffetDeAlejandro, root y la clave configurada en app/basedatos.cpp.
      [BDD-02] Fallback Transparente: Si el servidor MySQL no está corriendo aún, el motor C++ en memoria responde con la misma estructura del esquema de Codd en 3FN sin caídas.
      [BDD-03] Testing de Stored Procedures: Módulo de verificación de SPs cumpliendo los 4 casos de prueba exigidos por la consigna escolar.
 ```

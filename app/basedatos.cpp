@@ -9,7 +9,7 @@
 #define BDD_USUARIO "root"
 #endif
 #ifndef BDD_CLAVE
-#define BDD_CLAVE "12341234"
+#define BDD_CLAVE "cambiar_clave"
 #endif
 #ifndef BDD_PUERTO
 #define BDD_PUERTO 3306
